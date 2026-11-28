@@ -2,7 +2,7 @@
 import Logo from '../brand/Logo.astro';
 import Icon from '../ui/Icon.astro';
 import T from '../ui/T.astro';
-import { NAV, FOOTER_LINKS, SITE } from '../../config/site';
+import { NAV, NAV_MORE, FOOTER_LINKS, SITE } from '../../config/site';
 const path = Astro.url.pathname;
 const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const deltaHref = SITE.deltaUrl || '/about#delta';
@@ -22,6 +22,18 @@ const deltaHref = SITE.deltaUrl || '/about#delta';
             </a>
           </li>
         ))}
+        <li class="relative">
+          <details data-more class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-xl px-3 py-2 font-semibold text-ink hover:bg-tint [&::-webkit-details-marker]:hidden" aria-label="আরও পেজ">
+              <T bn="আরও" en="Explore" /> <Icon name="chevron-right" class="h-4 w-4 rotate-90 transition-transform group-open:-rotate-90" />
+            </summary>
+            <ul class="absolute right-0 top-full z-50 mt-2 grid min-w-48 rounded-2xl bg-surface p-2 shadow-xl ring-1 ring-line">
+              {NAV_MORE.map((n) => (
+                <li><a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="flex min-h-11 items-center rounded-xl px-3 font-semibold hover:bg-tint"><T bn={n.bn} en={n.en} /></a></li>
+              ))}
+            </ul>
+          </details>
+        </li>
       </ul>
     </nav>
 
@@ -96,3 +108,11 @@ const deltaHref = SITE.deltaUrl || '/about#delta';
     </nav>
   </div>
 </dialog>
+
+<script>
+  const more = document.querySelector<HTMLDetailsElement>('[data-more]');
+  if (more) {
+    document.addEventListener('click', (e) => { if (!more.contains(e.target as Node)) more.open = false; });
+    more.addEventListener('keydown', (e) => { if (e.key === 'Escape') { more.open = false; more.querySelector('summary')?.focus(); } });
+  }
+</script>

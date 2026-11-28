@@ -5,7 +5,7 @@ import Bhabu from '../../components/brand/Bhabu.astro';
 import EpisodePlayer from '../../components/islands/EpisodePlayer';
 import QuizPlayer from '../../components/islands/QuizPlayer';
 import Comments from '../../components/islands/Comments';
-import { liveEpisodes, getQuiz, kits } from '../../lib/content';
+import { liveEpisodes, episodes, getQuiz, kits } from '../../lib/content';
 import { castSvg, CAST } from '../../lib/cast';
 import { bn, bnCompact, bnDate } from '../../lib/bn';
 import { SITE } from '../../config/site';
@@ -15,6 +15,9 @@ export function getStaticPaths() {
   return liveEpisodes.map((ep, i) => ({ params: { ep: ep.slug }, props: { ep, next: liveEpisodes[i + 1] ?? null, prev: liveEpisodes[i - 1] ?? null } }));
 }
 const { ep, next, prev } = Astro.props as { ep: Episode; next: Episode | null; prev: Episode | null };
+const allIdx = episodes.findIndex((e) => e.slug === ep.slug);
+const prevAny = episodes[allIdx - 1] ?? null;
+const nextAny = episodes[allIdx + 1] ?? null;
 const quiz = getQuiz(ep.quizSlug)!;
 const kit = kits.find((k) => k.episodeSlug === ep.slug);
 const castIn = [...new Set(ep.beats.map((b) => b.who).filter((w) => w !== 'narrator'))] as CastId[];
@@ -51,6 +54,17 @@ const jsonLd = {
         </div>
 
         <p class="mt-5 text-lg leading-relaxed">{ep.summary}</p>
+
+        <nav aria-label="পর্ব নেভিগেশন" class="mt-5 grid gap-2 sm:grid-cols-2">
+          {prevAny ? (
+            <a href={`/bhabur-duniya/${prevAny.slug}`} rel="prev" class="card card-hover press flex min-h-11 items-center gap-2 p-3 font-bold"><Icon name="arrow-left" class="h-4 w-4 shrink-0" /><span class="min-w-0"><span class="block text-xs text-ink-soft">আগের পর্ব · পর্ব {bn(prevAny.number)}</span><span class="line-clamp-1">{prevAny.title}</span></span></a>
+          ) : <span />}
+          {nextAny && !nextAny.comingSoon ? (
+            <a href={`/bhabur-duniya/${nextAny.slug}`} rel="next" class="card card-hover press flex min-h-11 items-center justify-end gap-2 p-3 text-right font-bold"><span class="min-w-0"><span class="block text-xs text-ink-soft">পরের পর্ব · পর্ব {bn(nextAny.number)}</span><span class="line-clamp-1">{nextAny.title}</span></span><Icon name="chevron-right" class="h-4 w-4 shrink-0" /></a>
+          ) : nextAny ? (
+            <span class="card flex min-h-11 items-center justify-end gap-2 p-3 text-right font-bold text-ink-soft" aria-disabled="true"><span class="min-w-0"><span class="block text-xs">পরের পর্ব · পর্ব {bn(nextAny.number)}</span><span class="line-clamp-1">{nextAny.title} · শীঘ্রই</span></span></span>
+          ) : <span />}
+        </nav>
 
         <aside class="mt-6 rounded-[22px] bg-tint p-5" aria-labelledby="facts-h">
           <h2 id="facts-h" class="text-lg font-bold">৩টা মজার তথ্য</h2>
@@ -113,7 +127,6 @@ const jsonLd = {
             <span class="min-w-0"><span class="block text-xs font-bold text-coral-dark dark:text-coral">পর্ব {bn(e.number)}</span><span class="line-clamp-2 font-semibold leading-snug">{e.title}</span></span>
           </a>
         ))}
-        {prev && <a href={`/bhabur-duniya/${prev.slug}`} class="text-sm font-bold text-link">← আগের পর্ব</a>}
       </aside>
     </div>
   </div>
