@@ -29,7 +29,14 @@ export const NAV = [
   { href: '/bhabur-duniya', bn: 'ভাবুর দুনিয়া', en: 'Cartoon' },
   { href: '/myth', bn: 'মিথ না সত্য?', en: 'Myth or fact?' },
   { href: '/quiz', bn: 'কুইজ', en: 'Quiz' },
+] as const;
+
+/** Under the "আরও" menu in the desktop top bar */
+export const NAV_MORE = [
   { href: '/wall-of-fame', bn: 'ওয়াল অফ ফেম', en: 'Wall of Fame' },
+  { href: '/journal', bn: 'জার্নাল', en: 'Journal' },
+  { href: '/mentors', bn: 'মেন্টর', en: 'Mentors' },
+  { href: '/about', bn: 'আমাদের কথা', en: 'About' },
 ] as const;
 
 /** Mobile bottom tabs: হোম · সিরিজ · কুইজ · ফেম · আমি (thumb zone) */

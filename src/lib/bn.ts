@@ -21,15 +21,16 @@ export function bnNum(n: number): string {
   return bn(`${rest},${last3}`);
 }
 
-/** 12400 → "১২ হাজার", 1_250_000 → "১২.৫ লাখ" */
+/** 12400 → "১২ হাজার", 99,999 → "৯৯ হাজার", 999,999 → "৯.৯ লাখ (rounds down, never up to the next unit). */
 export function bnCompact(n: number): string {
   if (n >= 10_000_000) return `${bn(trim(n / 10_000_000))} কোটি`;
   if (n >= 100_000) return `${bn(trim(n / 100_000))} লাখ`;
   if (n >= 1000) return `${bn(trim(n / 1000))} হাজার`;
-  return bn(n);
+  return bn(Math.round(n));
 }
+/** Truncate (never round up) so 99,999 stays "৯৯ হাজার" and 999,999 stays "৯.৯ লাখ" instead of jumping a unit early. */
 function trim(x: number) {
-  return x >= 10 ? Math.round(x).toString() : (Math.round(x * 10) / 10).toString();
+  return x >= 10 ? Math.floor(x).toString() : (Math.floor(x * 10) / 10).toString();
 }
 
 export const BN_MONTHS = [
