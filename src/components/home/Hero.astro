@@ -8,10 +8,10 @@
 import Bhabu from '../brand/Bhabu.astro';
 const words = ['প্রতিদিনের', 'চেনা', 'জিনিসের', 'ভেতরে', 'লুকানো', 'অবাক', 'বিজ্ঞান,', 'সূত্রসহ,', 'সহজ', 'বাংলায়।'];
 ---
-<section class="bj-hero relative isolate flex min-h-[60svh] items-end overflow-hidden bg-[#FFFBF4] text-deep sm:min-h-[60svh] lg:min-h-[64vh]" aria-labelledby="home-hero-title">
+<section class="bj-hero relative isolate flex min-h-0 sm:min-h-[60svh] items-end overflow-hidden bg-[#FFFBF4] text-deep sm:min-h-[60svh] lg:min-h-[64vh]" aria-labelledby="home-hero-title">
   <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#FFFBF4_0%,#FFFBF4_55%,#E6F5F3_100%)]" aria-hidden="true"><video data-hero-video hidden></video></div>
 
-  <div class="wrap relative grid w-full grid-cols-[1fr_auto] items-end gap-3 pb-14 pt-24 sm:pb-20 lg:items-center lg:py-20">
+  <div class="wrap relative grid w-full grid-cols-[1fr_auto] items-end gap-3 pb-10 pt-6 sm:pb-20 sm:pt-24 lg:items-center lg:py-20">
     <div class="min-w-0" data-parallax="0.06">
       <p class="bj-in inline-flex items-center gap-2 rounded-full bg-[#E6F5F3] px-3 py-1 text-sm font-bold text-teal ring-1 ring-[#DCEBED]" style="--d:0ms">
         <span class="h-2 w-2 rounded-full bg-sun" aria-hidden="true"></span>কৌতূহলী বাংলাদেশের ঘর
@@ -30,9 +30,9 @@ const words = ['প্রতিদিনের', 'চেনা', 'জিনি�
     </div>
     <div class="relative self-end" data-parallax="-0.1"><div class="bj-bounce" style="--d:700ms">
       <img src="/media/brand/bhabu-happy-reverse.webp" width="279" height="640" alt="ভাবু, ভাবা যায়!-এর মাসকট"
-        class="bj-hero-bhabu relative z-10 h-[17rem] w-auto drop-shadow-[0_14px_20px_rgb(0_0_0/.35)] sm:h-[16rem] lg:h-[21rem]"
+        class="bj-hero-bhabu relative z-10 h-[20rem] w-auto max-w-[44vw] object-contain drop-shadow-[0_14px_20px_rgb(0_0_0/.35)] sm:h-[16rem] lg:h-[21rem]"
         decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
-      <span hidden class="block w-20 sm:w-32"><Bhabu face="happy" body="coral" dot="sun" class="w-full" /></span>
+      <span hidden class="block w-40 sm:w-40 lg:w-56"><Bhabu face="happy" body="coral" dot="sun" class="w-full" /></span>
     </div></div>
   </div>
 

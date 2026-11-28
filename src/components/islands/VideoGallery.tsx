@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { bn } from './bnfmt';
 
+const splitPart = (t: string) => { const m = t.match(/\s*\(([^)]*ভাগ)\)\s*$/); return m ? { t: t.slice(0, m.index).trim(), p: m[1] } : { t, p: '' }; };
 export interface Video { slug: string; title: string; category: 'cartoon' | 'reel' | 'rhyme'; src: string; poster: string; seconds: number }
 
 const CAT = {
@@ -83,7 +84,8 @@ export default function VideoGallery({ videos, limit, filters = true }: { videos
                 <span className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-xs font-bold ${CAT[v.category].cls}`}>{CAT[v.category].bn}</span>
                 <span className="absolute bottom-2 right-2 rounded-md bg-deep/85 px-1.5 py-0.5 text-xs font-bold tabular-nums text-white">{dur(v.seconds)}</span>
               </span>
-              <span className="line-clamp-2 min-h-[2.75em] px-3 pb-3 pt-2.5 font-bold leading-snug">{v.title}</span>
+              <span className="line-clamp-2 min-h-[2.5em] px-3 pt-2.5 font-bold leading-[1.25]">{splitPart(v.title).t}</span>
+              <span className="block px-3 pb-3 pt-1 text-xs font-semibold text-ink-soft">{[CAT[v.category].bn, splitPart(v.title).p].filter(Boolean).join(' · ')}</span>
             </button>
           </li>
         ))}

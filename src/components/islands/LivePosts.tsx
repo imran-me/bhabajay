@@ -117,13 +117,21 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
   if (items === null) {
     return (
       <div aria-busy="true" aria-label="পোস্ট লোড হচ্ছে" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[22px] bg-tint" />)}
+        {Array.from({ length: 4 }, (_, i) => <div key={i} className="animate-pulse overflow-hidden rounded-[22px] border-2 border-[#DCEBED]"><div className="aspect-[4/5] bg-tint" /><div className="h-[5.2rem] bg-[#FFFBF4]" /></div>)}
       </div>
     );
   }
   if (!items.length) {
     if (upcoming) return <TeaserCard u={upcoming} title={teaserTitle} />;
     if (!series && !failed) return <UpcomingStrip titles={seriesTitles} heading={heading ? 'শীঘ্রই আসছে' : undefined} />;
+    if (failed && featured) return (
+      <div>
+        {heading && <h2 className="mb-4 text-2xl font-bold">{heading}</h2>}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4" role="list" aria-label="কার্ড এখন আনা যাচ্ছে না">
+          {[0, 1, 2].map((i) => <li key={i} className={`overflow-hidden rounded-[22px] border-2 border-[#DCEBED] ${i === 2 ? 'hidden sm:block' : ''}`}><div className="grid aspect-[4/5] place-items-center bg-tint p-4 text-center text-sm font-semibold text-ink-soft">{i === 0 ? 'কার্ডগুলো এখনই আনা যাচ্ছে না। একটু পরে আবার দেখো।' : ''}</div><div className="h-[5.2rem] bg-[#FFFBF4]" /></li>)}
+        </ul>
+      </div>
+    );
     return empty ? <p className="rounded-[22px] border border-dashed border-line bg-surface p-6 text-center text-ink-soft">{failed ? 'এই মুহূর্তে পোস্টগুলো আনা যাচ্ছে না। একটু পরে আবার দেখুন।' : empty}</p> : null;
   }
 
