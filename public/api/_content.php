@@ -66,13 +66,12 @@ function bj_param(string $name, string $pattern = '/^[a-z0-9-]{1,100}$/'): ?stri
 }
 
 /**
- * Last publish date visible on the site. The website is the full library, so by
- * default every imported post shows regardless of its Facebook schedule.
- * Set BJ_SCHEDULE=1 in db.env-adjacent server env to hide future posts again.
+ * Last publish date visible on the site (Dhaka today).
+ * Drip is ON by default: posts show from their date (Asia/Dhaka). Set BJ_SCHEDULE=0 to show the whole library.
  */
 function bj_cutoff(): string
 {
-    if (getenv('BJ_SCHEDULE') === '1') {
+    if (getenv('BJ_SCHEDULE') !== '0') { // drip is the default; BJ_SCHEDULE=0 shows everything
         return (new DateTime('now', new DateTimeZone('Asia/Dhaka')))->format('Y-m-d');
     }
     return '9999-12-31';

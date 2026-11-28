@@ -12,7 +12,9 @@ export interface LibrarySeries {
   color: { from: string; to: string; ink: 'light' | 'dark' };
   description: string;
   launchedAt: string;
+  /** project number: the natural 1,2,3 order of the library */
+  order: number;
 }
 
-export const library = (libraryJson as LibrarySeries[]).slice().sort((a, b) => a.launchedAt.localeCompare(b.launchedAt));
+export const library = (libraryJson as LibrarySeries[]).slice().sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 export const libraryTitles: Record<string, string> = Object.fromEntries(library.map((s) => [s.slug, s.title]));

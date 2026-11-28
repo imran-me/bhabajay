@@ -341,8 +341,8 @@ def main():
     myths = build_myths(myths_out)
     write_sql(series_out, posts_out, myths)
     # text-only series metadata for the static SEO shells (/series/<slug>)
-    lib = [{k: s[k] for k in ('slug', 'title', 'tagline', 'subject', 'topic', 'doodle', 'color', 'description', 'launchedAt')}
-           for s in series_out]
+    lib = [{k: s[k] for k in ('slug', 'title', 'tagline', 'subject', 'topic', 'doodle', 'color', 'description', 'launchedAt')} | {'order': i}
+           for i, s in enumerate(series_out, 1)]
     (REPO / 'src' / 'data' / 'library.json').write_text(json.dumps(lib, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(len(series_out), 'series', len(posts_out), 'posts', len(myths_out), 'myths')
 
@@ -393,9 +393,9 @@ def q(v):
 def write_sql(series, posts, myths):
     SEED.mkdir(parents=True, exist_ok=True)
     rows = [f"({q(s['slug'])},{q(s['title'])},{q(s['tagline'])},{q(s['subject'])},{q(s['topic'])},{q(s['doodle'])},"
-            f"{q(s['color'])},{q(s['description'])},{q(s['cover'])},{q(s['launchedAt'])})" for s in series]
+            f"{q(s['color'])},{q(s['description'])},{q(s['cover'])},{q(s['launchedAt'])},{i})" for i, s in enumerate(series, 1)]
     (SEED / '01-series.sql').write_text(
-        'SET NAMES utf8mb4;\nDELETE FROM bj_series;\nINSERT INTO bj_series (slug,title,tagline,subject,topic,doodle,color,description,cover,launched_at) VALUES\n'
+        'SET NAMES utf8mb4;\nDELETE FROM bj_series;\nINSERT INTO bj_series (slug,title,tagline,subject,topic,doodle,color,description,cover,launched_at,sort_order) VALUES\n'
         + ',\n'.join(rows) + ';\n', encoding='utf-8')
     out = ['SET NAMES utf8mb4;', 'DELETE FROM bj_posts;']
     for p in posts:

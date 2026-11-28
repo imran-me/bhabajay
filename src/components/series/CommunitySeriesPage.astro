@@ -86,8 +86,9 @@ const jsonLd = {
 
     <p class="mt-4 max-w-3xl text-ink-soft" data-panel="all">{s.description}</p>
 
+    {ps.length > 1 && <a href={`/series/${s.slug}/${ps[0].slug}`} class="btn btn-ghost mt-5">পর্ব ১ থেকে শুরু</a>}
     <div class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4" data-grid>
-      {ps.map((p) => <div data-format={p.format}><PostCard post={p} /></div>)}
+      {ps.map((p, i) => <div data-format={p.format} class="relative">{ps.length > 1 && i === ps.length - 1 && <span class="absolute left-2 top-2 z-10 rounded-full bg-coral px-2.5 py-1 text-xs font-bold text-white">নতুন</span>}<PostCard post={p} /></div>)}
     </div>
 
     {quiz && (

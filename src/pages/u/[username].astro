@@ -19,7 +19,7 @@ const s = p.seriesSlug ? getSeries(p.seriesSlug) : undefined;
 const owns = s?.ownerId === p.id;
 const m = getMentor(p.mentorId);
 const proof = personProof(p);
-const recent = s ? postsOf(s.slug).slice(0, 4) : [];
+const recent = s ? postsOf(s.slug).slice(-4) : [];
 const name = displayName(p);
 const teen = p.ageBand === 'teen';
 const quiz = s ? quizzes.find((q) => q.kind === 'initiator' && q.seriesSlug === s.slug) : undefined;

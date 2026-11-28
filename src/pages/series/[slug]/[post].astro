@@ -20,7 +20,8 @@ const isCore = owner.id === 'core';
 const ownerName = isCore ? 'ভাবা যায়! কোর টিম' : owner.ageBand === 'adult' && owner.realName ? owner.realName : owner.nickname;
 const siblings = postsOf(s.slug);
 const idx = siblings.findIndex((p) => p.slug === post.slug);
-const next = siblings[idx + 1] ?? siblings[0];
+const next = siblings[idx + 1]; // last card has no next
+const prev = siblings[idx - 1];
 const related = siblings.filter((p) => p.slug !== post.slug).slice(0, 4);
 const url = `/series/${s.slug}/${post.slug}`;
 const jsonLd = [
@@ -116,7 +117,13 @@ const jsonLd = [
           <a href={post.fbUrl ?? SITE.facebookUrl} target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 font-bold text-link hover:underline"><Icon name="facebook" class="h-5 w-5" />Facebook-এ আলোচনা</a>
         )}
 
-        <div data-peek-end data-peek-href={`/series/${s.slug}/${next.slug}`} data-peek-label={next.title} class="h-px"></div>
+        {(prev || next) && (
+          <nav class="mt-6 flex items-stretch justify-between gap-3" aria-label="আগের ও পরের কার্ড">
+            {prev ? <a href={`/series/${s.slug}/${prev.slug}`} rel="prev" class="card flex-1 p-3 text-sm hover:bg-tint"><span class="block text-ink-soft">← আগের কার্ড</span><b>{prev.title}</b></a> : <span class="flex-1"></span>}
+            {next ? <a href={`/series/${s.slug}/${next.slug}`} rel="next" class="card flex-1 p-3 text-right text-sm hover:bg-tint"><span class="block text-ink-soft">পরের কার্ড →</span><b>{next.title}</b></a> : <span class="flex-1"></span>}
+          </nav>
+        )}
+        {next && <div data-peek-end data-peek-href={`/series/${s.slug}/${next.slug}`} data-peek-label={next.title} class="h-px"></div>}
       </div>
     </div>
   </article>

@@ -144,14 +144,19 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
           {keys[series]!.left <= 0 && items.some((x) => x.locked) && <OutOfKeys k={keys[series]!} current={series} />}
         </div>
       )}
+      {series && items.length > 1 && !items[0].locked && (
+        <button type="button" onClick={() => show(items[0])} className="btn btn-ghost mb-4">পর্ব ১ থেকে শুরু</button>
+      )}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4" role="list">
-        {items.map((p) => {
+        {items.map((p, idx) => {
+          const isNewest = !!series && items.length >= total && idx === items.length - 1 && items.length > 1;
           const img = p.images?.[0];
           const lockedCls = p.locked ? ' brightness-[.55] blur-[2px]' : '';
           return (
             <li key={p.seriesSlug + p.slug} className="card card-hover press overflow-hidden">
               <button type="button" onClick={() => show(p)} className="block w-full text-left focus-visible:outline-none">
                 <span className="relative block">
+                {isNewest && <span className="absolute left-2 top-2 z-10 rounded-full bg-coral px-2.5 py-1 text-xs font-bold text-white">নতুন</span>}
                 {img ? (
                   <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async"
                     className={`aspect-[4/5] w-full bg-tint object-cover${lockedCls}`} />

@@ -17,8 +17,16 @@ import askJson from '../data/ask.json';
 import schoolsJson from '../data/schools.json';
 import { dhakaDay } from './time';
 
-export const series = seriesJson as Series[];
-export const posts = (postsJson as Post[]).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+/** trailing number of a slug (photo-09 -> 9), 0 if none */
+const slugNum = (s: string) => Number(/-(\d+)$/.exec(s)?.[1] ?? 0);
+/** natural order: oldest first, then slug number, then slug (deterministic for same-date cards) */
+const byNatural = (a: Post, b: Post) => a.publishedAt.localeCompare(b.publishedAt) || slugNum(a.slug) - slugNum(b.slug) || a.slug.localeCompare(b.slug);
+
+export const series = (seriesJson as Series[]).slice().sort((a, b) => a.launchedAt.localeCompare(b.launchedAt) || a.slug.localeCompare(b.slug));
+/** newest first, for "latest" feeds only. Use postsOf() for series order. */
+/** drip: posts show from their date (Dhaka). Set BJ_SCHEDULE=0 at build time to include scheduled ones. */
+const dripCutoff = process.env.BJ_SCHEDULE === '0' ? '9999-12-31' : dhakaDay(new Date());
+export const posts = (postsJson as Post[]).filter((p) => p.publishedAt <= dripCutoff).sort((a, b) => -byNatural(a, b));
 export const myths = (mythsJson as Myth[]).slice().sort((a, b) => a.id - b.id);
 export const quizzes = quizzesJson as Quiz[];
 export const thoughts = thoughtsJson as Thought[];
@@ -38,7 +46,8 @@ export const getMentor = (id?: string) => mentors.find((m) => m.id === id);
 export const getQuiz = (slug?: string) => quizzes.find((q) => q.slug === slug);
 export const getEpisode = (slug: string) => episodes.find((e) => e.slug === slug);
 export const getMyth = (slug: string) => myths.find((m) => m.slug === slug);
-export const postsOf = (slug: string) => posts.filter((p) => p.seriesSlug === slug);
+/** posts of one series in natural order: card 1 first */
+export const postsOf = (slug: string) => posts.filter((p) => p.seriesSlug === slug).sort(byNatural);
 export const liveEpisodes = episodes.filter((e) => !e.comingSoon);
 
 export function seriesStats(slug: string) {
@@ -48,13 +57,13 @@ export function seriesStats(slug: string) {
     cards: ps.filter((p) => p.format === 'card').length,
     videos: ps.filter((p) => p.format === 'video').length,
     blogs: ps.filter((p) => p.format === 'blog').length,
-    latest: ps[0]?.publishedAt,
+    latest: ps.at(-1)?.publishedAt,
   };
 }
 
 /** Series ordered newest-activity first (চলছে সিরিজ: newest episode first) */
 export function seriesByActivity(): Series[] {
-  const latest = (s: Series) => (s.kind === 'cartoon' ? liveEpisodes.at(-1)?.publishedAt : postsOf(s.slug)[0]?.publishedAt) ?? s.launchedAt;
+  const latest = (s: Series) => (s.kind === 'cartoon' ? liveEpisodes.at(-1)?.publishedAt : postsOf(s.slug).at(-1)?.publishedAt) ?? s.launchedAt;
   return series.slice().sort((a, b) => latest(b).localeCompare(latest(a)));
 }
 

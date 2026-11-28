@@ -109,8 +109,10 @@ CREATE TABLE IF NOT EXISTS bj_series (
   description  TEXT         NOT NULL,
   cover        VARCHAR(255) NULL,
   launched_at  DATE         NOT NULL,
+  sort_order   INT          NOT NULL DEFAULT 0 COMMENT 'project number: natural 1,2,3 order',
   updated_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- existing databases: ALTER TABLE bj_series ADD COLUMN sort_order INT NOT NULL DEFAULT 0 AFTER launched_at;
 
 CREATE TABLE IF NOT EXISTS bj_posts (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

@@ -35,7 +35,7 @@ const jsonLd = {
   <section class="wrap mt-10" aria-labelledby="ep-title">
     <h2 id="ep-title" class="section-title">সব পর্ব</h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {episodes.slice().reverse().map((ep) => <EpisodeCard ep={ep} />)}
+      {episodes.map((ep) => <EpisodeCard ep={ep} />)}
     </div>
   </section>
 
