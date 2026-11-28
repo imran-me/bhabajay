@@ -123,3 +123,5 @@ vitiligo prevalence 0.5–2% (myth 1); acne in ~85% of 12–24-year-olds (myth 4
 Domain + Cloudflare account · tier names/thresholds · review team + first mentors · 3–5 "first circle" Initiators (replace the sample people) · Delta Initiatives link, logo use and referral path · final privacy and code-of-conduct text (drafts are at `/privacy` and `/code-of-conduct`).
 
 Fonts: Hind Siliguri, Baloo Da 2, Anek Bangla, Inter — SIL Open Font License.
+
+I can pull code now.
