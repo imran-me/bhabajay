@@ -20,7 +20,9 @@ export const SITE = {
   contactEmail: 'hello@bhabajay.com',
 };
 
-export const DEMO_MODE = !(env.PUBLIC_SUPABASE_URL && env.PUBLIC_SUPABASE_ANON_KEY);
+/** Live PHP/MySQL API backend (public/api) — set PUBLIC_API_LIVE=1 at build time. */
+export const API_LIVE = env.PUBLIC_API_LIVE === '1' || env.PUBLIC_API_LIVE === 'true';
+export const DEMO_MODE = !((env.PUBLIC_SUPABASE_URL && env.PUBLIC_SUPABASE_ANON_KEY) || API_LIVE);
 
 /** Primary navigation (desktop top bar) */
 export const NAV = [
