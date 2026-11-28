@@ -13,6 +13,10 @@ const BJ_POINTS_GUESS_BONUS = 5;
 const BJ_POINTS_DAILY_MYSTERY = 2;   // multiplier for "আজকের রহস্য"
 const BJ_POINTS_SHARE = 5;           // once per Dhaka day
 const BJ_MYTH_SERIES = 'myth-na-sotti';
+// Cartoon episodes (bj_videos): episode 1 is free; every other episode is a locked item in this
+// pseudo-series, so the same 2-per-Dhaka-day limit applies to episodes, for users and anonymous sessions alike.
+const BJ_EPISODE_SERIES = 'bhabur-duniya';
+const BJ_EPISODE_LIMIT_MSG = 'আজ ২টা পর্ব খোলা হয়ে গেছে, কাল আবার এসো!';
 
 /** true when a query failed only because the DB sync has not created a table/column yet */
 function bj_missing_schema(Throwable $e): bool {
@@ -72,6 +76,10 @@ function bj_used_today(array $o, string $series): int {
 function bj_free_items(string $series): array {
   static $cache = [];
   if (isset($cache[$series])) return $cache[$series];
+  if ($series === BJ_EPISODE_SERIES) {
+    try { return $cache[$series] = bj_db()->query('SELECT slug FROM bj_videos WHERE free = 1')->fetchAll(PDO::FETCH_COLUMN); }
+    catch (PDOException $e) { if (bj_missing_schema($e)) return []; throw $e; }
+  }
   $sql = $series === BJ_MYTH_SERIES
     ? 'SELECT slug FROM bj_myths ORDER BY published_at ASC, id ASC LIMIT ' . BJ_FREE_PER_SERIES
     : 'SELECT slug FROM bj_posts WHERE series_slug = ? AND hidden = 0 ORDER BY published_at ASC, id ASC LIMIT ' . BJ_FREE_PER_SERIES;

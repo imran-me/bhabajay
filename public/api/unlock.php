@@ -3,6 +3,7 @@
 // GET  ?series=<slug>              → keys left today, unlocked + free slugs, reset time
 // GET  ?left=<slug,slug,...>       → keys left today per series (for suggestions)
 // GET  ?mystery=1                  → today's "আজকের রহস্য" card (double points)
+// series 'bhabur-duniya' = cartoon episodes (bj_videos): ep 1 free, the rest locked, max 2 unlocks per Dhaka day
 // POST {action:'unlock', series, item, guess?:'myth'|'true'} → the opened card + points
 // POST {action:'share', series, item} → +BJ_POINTS_SHARE once per Dhaka day (signed in)
 declare(strict_types=1);
@@ -23,7 +24,7 @@ set_exception_handler(function (Throwable $e) {
 });
 
 function bj_series_ok(string $s): bool {
-  if ($s === BJ_MYTH_SERIES) return true;
+  if ($s === BJ_MYTH_SERIES || $s === BJ_EPISODE_SERIES) return true;
   $st = bj_db()->prepare('SELECT 1 FROM bj_posts WHERE series_slug = ? LIMIT 1');
   $st->execute([$s]);
   return (bool)$st->fetchColumn();
@@ -55,8 +56,20 @@ function bj_state(array $o, string $series): array {
     'points' => ['unlock' => BJ_POINTS_UNLOCK, 'guessBonus' => BJ_POINTS_GUESS_BONUS, 'share' => BJ_POINTS_SHARE, 'mysteryMultiplier' => BJ_POINTS_DAILY_MYSTERY]];
 }
 
+/** playable URL: free episodes are public files; locked ones stream through stream.php after the unlock check */
+function bj_video_src(array $r): string {
+  return $r['free'] ? '/media/video/' . $r['slug'] . '.mp4' : '/api/stream.php?v=' . $r['slug'];
+}
+
 /** full card (or null) */
 function bj_item(string $series, string $slug): ?array {
+  if ($series === BJ_EPISODE_SERIES) {
+    $rows = bj_query('SELECT slug, number, title, seconds, poster, free FROM bj_videos WHERE slug = ?', [$slug]);
+    if (!$rows) return null;
+    $r = $rows[0];
+    return ['slug' => $r['slug'], 'seriesSlug' => $series, 'number' => (int)$r['number'], 'title' => $r['title'], 'seconds' => (int)$r['seconds'],
+      'poster' => $r['poster'], 'src' => bj_video_src($r), 'locked' => false];
+  }
   if ($series === BJ_MYTH_SERIES) {
     $rows = bj_decode(bj_query('SELECT id, slug, claim, question, verdict, short, body, sources, images, DATE_FORMAT(published_at, "%Y-%m-%d") AS publishedAt
       FROM bj_myths WHERE slug = ? AND published_at <= ?', [$slug, bj_cutoff()]), ['body', 'sources', 'images']);
@@ -128,7 +141,7 @@ $st = $db->prepare("SELECT COUNT(*) FROM content_unlocks WHERE $w AND series_slu
 $st->execute([$v, $series, bj_dhaka_day()]);
 if ((int)$st->fetchColumn() >= BJ_UNLOCKS_PER_DAY) {
   $db->rollBack();
-  bj_out(['error' => 'no_keys'] + bj_state($o, $series), 429);
+  bj_out(['error' => 'no_keys', 'message' => $series === BJ_EPISODE_SERIES ? BJ_EPISODE_LIMIT_MSG : 'আজকের চাবি শেষ, কাল আবার এসো!'] + bj_state($o, $series), 429);
 }
 $points = 0;
 if ($o['user']) {

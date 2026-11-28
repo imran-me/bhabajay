@@ -1,11 +1,285 @@
 [
-  { "slug": "ep01-mosha-part1", "title": "পর্ব ১: মশা কেন শুধু আমাকেই কামড়ায়? (প্রথম ভাগ)", "category": "cartoon", "src": "/media/video/ep01-mosha-part1.mp4", "poster": "/media/video/ep01-mosha-part1.webp", "seconds": 120 },
-  { "slug": "ep01-mosha-part2", "title": "পর্ব ১: মশা কেন শুধু আমাকেই কামড়ায়? (দ্বিতীয় ভাগ)", "category": "cartoon", "src": "/media/video/ep01-mosha-part2.mp4", "poster": "/media/video/ep01-mosha-part2.webp", "seconds": 116 },
-  { "slug": "ep02-shushuk", "title": "পর্ব ২: শুশুক কি মাছ?", "category": "cartoon", "src": "/media/video/ep02-shushuk.mp4", "poster": "/media/video/ep02-shushuk.webp", "seconds": 109 },
-  { "slug": "ep03-chand", "title": "পর্ব ৩: চাঁদ কেন আমাদের সাথে হাঁটে?", "category": "cartoon", "src": "/media/video/ep03-chand.mp4", "poster": "/media/video/ep03-chand.webp", "seconds": 91 },
-  { "slug": "reel-aedes-eggs", "title": "এডিস মশার ডিম শুকনো পাত্রেও বাঁচে", "category": "reel", "src": "/media/video/reel-aedes-eggs.mp4", "poster": "/media/video/reel-aedes-eggs.webp", "seconds": 28 },
-  { "slug": "reel-shushuk-echolocation", "title": "শুশুক চোখে নয়, শব্দে দেখে", "category": "reel", "src": "/media/video/reel-shushuk-echolocation.mp4", "poster": "/media/video/reel-shushuk-echolocation.webp", "seconds": 29 },
-  { "slug": "reel-moon-drifting-away", "title": "চাঁদ প্রতি বছর একটু করে দূরে সরছে", "category": "reel", "src": "/media/video/reel-moon-drifting-away.mp4", "poster": "/media/video/reel-moon-drifting-away.webp", "seconds": 29 },
-  { "slug": "chhora-01-mosquito", "title": "ভাবুর ছড়া: মশা", "category": "rhyme", "src": "/media/video/chhora-01-mosquito.mp4", "poster": "/media/video/chhora-01-mosquito.webp", "seconds": 37 },
-  { "slug": "chhora-15-firefly", "title": "ভাবুর ছড়া: জোনাকি", "category": "rhyme", "src": "/media/video/chhora-15-firefly.mp4", "poster": "/media/video/chhora-15-firefly.webp", "seconds": 38 }
+ {
+  "slug": "ep01-mosha-part1",
+  "title": "পর্ব ১: মশা কেন শুধু আমাকেই কামড়ায়? (প্রথম ভাগ)",
+  "category": "cartoon",
+  "src": "/media/video/ep01-mosha-part1.mp4",
+  "poster": "/media/video/ep01-mosha-part1.webp",
+  "seconds": 120,
+  "number": 1,
+  "free": true
+ },
+ {
+  "slug": "ep01-mosha-part2",
+  "title": "পর্ব ১: মশা কেন শুধু আমাকেই কামড়ায়? (দ্বিতীয় ভাগ)",
+  "category": "cartoon",
+  "src": "/media/video/ep01-mosha-part2.mp4",
+  "poster": "/media/video/ep01-mosha-part2.webp",
+  "seconds": 116,
+  "number": 1,
+  "free": true
+ },
+ {
+  "slug": "ep02-shushuk",
+  "title": "পর্ব ২: শুশুক কি মাছ?",
+  "category": "cartoon",
+  "poster": "/media/video/ep02-shushuk.webp",
+  "seconds": 109,
+  "number": 2,
+  "free": false,
+  "locked": true
+ },
+ {
+  "slug": "ep03-chand",
+  "title": "পর্ব ৩: চাঁদ কেন আমাদের সাথে হাঁটে?",
+  "category": "cartoon",
+  "poster": "/media/video/ep03-chand.webp",
+  "seconds": 91,
+  "number": 3,
+  "free": false,
+  "locked": true
+ },
+ {
+  "slug": "ep04",
+  "title": "পর্ব ৪: নিজেকে কাতুকুতু দেওয়া যায় না কেন?",
+  "category": "cartoon",
+  "number": 4,
+  "free": false,
+  "poster": "/media/video/ep04.webp",
+  "seconds": 86,
+  "mb": 2.1,
+  "locked": true
+ },
+ {
+  "slug": "ep05",
+  "title": "পর্ব ৫: বৃষ্টির প্রথম গন্ধ",
+  "category": "cartoon",
+  "number": 5,
+  "free": false,
+  "poster": "/media/video/ep05.webp",
+  "seconds": 88,
+  "mb": 2.8,
+  "locked": true
+ },
+ {
+  "slug": "ep06",
+  "title": "পর্ব ৬: বিদ্যুৎ আগে, গুড়গুড় পরে",
+  "category": "cartoon",
+  "number": 6,
+  "free": false,
+  "poster": "/media/video/ep06.webp",
+  "seconds": 93,
+  "mb": 2.2,
+  "locked": true
+ },
+ {
+  "slug": "ep07",
+  "title": "পর্ব ৭: জোনাকির আলো ঠান্ডা কেন?",
+  "category": "cartoon",
+  "number": 7,
+  "free": false,
+  "poster": "/media/video/ep07.webp",
+  "seconds": 87,
+  "mb": 2.4,
+  "locked": true
+ },
+ {
+  "slug": "ep08",
+  "title": "পর্ব ৮: আকাশ নীল, সূর্যাস্ত লাল কেন?",
+  "category": "cartoon",
+  "number": 8,
+  "free": false,
+  "poster": "/media/video/ep08.webp",
+  "seconds": 67,
+  "mb": 1.8,
+  "locked": true
+ },
+ {
+  "slug": "ep09",
+  "title": "পর্ব ৯: পেঁয়াজ কাটলে কাঁদি কেন?",
+  "category": "cartoon",
+  "number": 9,
+  "free": false,
+  "poster": "/media/video/ep09.webp",
+  "seconds": 58,
+  "mb": 1.5,
+  "locked": true
+ },
+ {
+  "slug": "ep10",
+  "title": "পর্ব ১০: জ্বর কেন আসে?",
+  "category": "cartoon",
+  "number": 10,
+  "free": false,
+  "poster": "/media/video/ep10.webp",
+  "seconds": 63,
+  "mb": 1.8,
+  "locked": true
+ },
+ {
+  "slug": "ep11",
+  "title": "পর্ব ১১: বিড়াল সবসময় পায়ে ভর দিয়ে নামে কেন?",
+  "category": "cartoon",
+  "number": 11,
+  "free": false,
+  "poster": "/media/video/ep11.webp",
+  "seconds": 54,
+  "mb": 1.6,
+  "locked": true
+ },
+ {
+  "slug": "ep12",
+  "title": "পর্ব ১২: আমরা স্বপ্ন দেখি কেন?",
+  "category": "cartoon",
+  "number": 12,
+  "free": false,
+  "poster": "/media/video/ep12.webp",
+  "seconds": 51,
+  "mb": 1.4,
+  "locked": true
+ },
+ {
+  "slug": "ep13",
+  "title": "পর্ব ১৩: বিজ্ঞানীরা জানেন কীভাবে?",
+  "category": "cartoon",
+  "number": 13,
+  "free": false,
+  "poster": "/media/video/ep13.webp",
+  "seconds": 59,
+  "mb": 1.5,
+  "locked": true
+ },
+ {
+  "slug": "ep14",
+  "title": "পর্ব ১৪: জড়িয়ে ধরলে ভালো লাগে কেন?",
+  "category": "cartoon",
+  "number": 14,
+  "free": false,
+  "poster": "/media/video/ep14.webp",
+  "seconds": 47,
+  "mb": 1.1,
+  "locked": true
+ },
+ {
+  "slug": "ep15",
+  "title": "পর্ব ১৫: শূন্য না থাকলে কী হতো?",
+  "category": "cartoon",
+  "number": 15,
+  "free": false,
+  "poster": "/media/video/ep15.webp",
+  "seconds": 72,
+  "mb": 2.4,
+  "locked": true
+ },
+ {
+  "slug": "ep16",
+  "title": "পর্ব ১৬: গভীর সমুদ্রে আলো জ্বলে কার?",
+  "category": "cartoon",
+  "number": 16,
+  "free": false,
+  "poster": "/media/video/ep16.webp",
+  "seconds": 83,
+  "mb": 2.6,
+  "locked": true
+ },
+ {
+  "slug": "ep17",
+  "title": "পর্ব ১৭: পুকুর চোর (এক ফোঁটা পানির ভ্রমণ)",
+  "category": "cartoon",
+  "number": 17,
+  "free": false,
+  "poster": "/media/video/ep17.webp",
+  "seconds": 88,
+  "mb": 3.1,
+  "locked": true
+ },
+ {
+  "slug": "ep18",
+  "title": "পর্ব ১৮: রিকশার বাঘ চোখ মারে!",
+  "category": "cartoon",
+  "number": 18,
+  "free": false,
+  "poster": "/media/video/ep18.webp",
+  "seconds": 89,
+  "mb": 3,
+  "locked": true
+ },
+ {
+  "slug": "ep19",
+  "title": "পর্ব ১৯: ১০০ বছর পর ঢাকা কেমন হবে?",
+  "category": "cartoon",
+  "number": 19,
+  "free": false,
+  "poster": "/media/video/ep19.webp",
+  "seconds": 77,
+  "mb": 2.6,
+  "locked": true
+ },
+ {
+  "slug": "reel-aedes-eggs",
+  "title": "এডিস মশার ডিম শুকনো পাত্রেও বাঁচে",
+  "category": "reel",
+  "src": "/media/video/reel-aedes-eggs.mp4",
+  "poster": "/media/video/reel-aedes-eggs.webp",
+  "seconds": 28
+ },
+ {
+  "slug": "reel-shushuk-echolocation",
+  "title": "শুশুক চোখে নয়, শব্দে দেখে",
+  "category": "reel",
+  "src": "/media/video/reel-shushuk-echolocation.mp4",
+  "poster": "/media/video/reel-shushuk-echolocation.webp",
+  "seconds": 29
+ },
+ {
+  "slug": "reel-moon-drifting-away",
+  "title": "চাঁদ প্রতি বছর একটু করে দূরে সরছে",
+  "category": "reel",
+  "src": "/media/video/reel-moon-drifting-away.mp4",
+  "poster": "/media/video/reel-moon-drifting-away.webp",
+  "seconds": 29
+ },
+ {
+  "slug": "chhora-01-mosquito",
+  "title": "ভাবুর ছড়া: মশা",
+  "category": "rhyme",
+  "src": "/media/video/chhora-01-mosquito.mp4",
+  "poster": "/media/video/chhora-01-mosquito.webp",
+  "seconds": 37
+ },
+ {
+  "slug": "chhora-15-firefly",
+  "title": "ভাবুর ছড়া: জোনাকি",
+  "category": "rhyme",
+  "src": "/media/video/chhora-15-firefly.mp4",
+  "poster": "/media/video/chhora-15-firefly.webp",
+  "seconds": 38
+ },
+ {
+  "slug": "kids-ep01",
+  "title": "ভাবুর গল্প: বটগাছের ভূত",
+  "category": "story",
+  "poster": "/media/video/kids-ep01.webp",
+  "src": "/media/video/kids-ep01.mp4",
+  "seconds": 154,
+  "mb": 3.5
+ },
+ {
+  "slug": "kids-ep02",
+  "title": "ভাবুর গল্প: হারানো ঘুড়ি",
+  "category": "story",
+  "poster": "/media/video/kids-ep02.webp",
+  "src": "/media/video/kids-ep02.mp4",
+  "seconds": 121,
+  "mb": 2.5
+ },
+ {
+  "slug": "kids-ep03",
+  "title": "ভাবুর গল্প: কাঁঠালের ভূত",
+  "category": "story",
+  "poster": "/media/video/kids-ep03.webp",
+  "src": "/media/video/kids-ep03.mp4",
+  "seconds": 98,
+  "mb": 2
+ }
 ]
