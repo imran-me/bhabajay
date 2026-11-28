@@ -4,8 +4,8 @@ import Avatar from '../ui/Avatar.astro';
 import type { Series } from '../../data/types';
 import { getPerson, seriesStats, isNew, liveEpisodes } from '../../lib/content';
 import { bn } from '../../lib/bn';
-interface Props { s: Series; size?: 'row' | 'grid' }
-const { s, size = 'row' } = Astro.props;
+interface Props { s: Series; size?: 'row' | 'grid'; latestNumber?: number }
+const { s, size = 'row', latestNumber } = Astro.props;
 const owner = getPerson(s.ownerId);
 const st = seriesStats(s.slug);
 const latest = s.kind === 'cartoon' ? liveEpisodes.at(-1)?.publishedAt : st.latest;
@@ -14,7 +14,7 @@ const href = s.kind === 'cartoon' ? '/bhabur-duniya' : `/series/${s.slug}`;
 const light = s.color.ink === 'light';
 const count = s.kind === 'cartoon' ? `${bn(liveEpisodes.length)} পর্ব` : `${bn(st.posts)} পোস্ট${st.videos ? ` · ${bn(st.videos)} ভিডিও` : ''}`;
 ---
-<article class:list={['card card-hover press group relative overflow-hidden', size === 'row' ? 'w-[15.5rem] sm:w-[17rem]' : '']}>
+<article data-series-card={s.slug} class:list={['card card-hover press group relative overflow-hidden !rounded-[22px] !border-2 !border-[#DCEBED]', size === 'row' ? 'w-[15.5rem] sm:w-[17rem]' : '']}>
   <div class="relative h-32 overflow-hidden sm:h-36" style={`background: linear-gradient(135deg, ${s.color.from}, ${s.color.to})`}>
     <div class="absolute inset-0 opacity-30" style="background-image:url(/patterns/teal.svg);background-size:220px;mix-blend-mode:soft-light"></div>
     <Doodle name={s.doodle} class="absolute -right-2 top-3 h-24 w-24 rotate-[10deg] transition-transform duration-500 group-hover:rotate-[2deg] group-hover:scale-105" />
@@ -30,7 +30,7 @@ const count = s.kind === 'cartoon' ? `${bn(liveEpisodes.length)} পর্ব` :
     {owner && <Avatar avatar={owner.avatar} tier={owner.id === 'core' ? 'none' : owner.tier} class="h-9 w-9" />}
     <div class="min-w-0 leading-tight">
       <p class="truncate text-sm font-bold">{owner?.id === 'core' ? 'ভাবা যায়! কোর টিম' : owner?.nickname}</p>
-      <p class="text-xs text-ink-soft">{count}</p>
+      <p class="text-xs text-ink-soft">{count}{latestNumber ? ` · পর্ব ${bn(latestNumber)} নতুন` : ''}</p>
     </div>
   </div>
 </article>

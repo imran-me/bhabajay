@@ -12,7 +12,7 @@ import MythCard from '../components/cards/MythCard.astro';
 import ThoughtCard from '../components/home/ThoughtCard.astro';
 import QuizCard from '../components/home/QuizCard.astro';
 import {
-  seriesByActivity, fridayMyth, liveEpisodes, episodes, getPerson, getSeries, myths, asks, kits, cardSeries, personProof, MONTH_STAR,
+  seriesByActivity, fridayMyth, liveEpisodes, postsOf, episodes, getPerson, getSeries, myths, asks, kits, cardSeries, personProof, MONTH_STAR,
 } from '../lib/content';
 import { bn, TOPIC_LABEL } from '../lib/bn';
 import { SITE } from '../config/site';
@@ -82,15 +82,15 @@ const jsonLd = [
 
 
   <!-- ═════════════ চলছে সিরিজ (desktop placement) ═════════════ -->
-  <section class="wrap mt-10 lg:mt-12" aria-labelledby="d-series">
+  <div class="mt-10 bg-[#E6F5F3] py-10"><section class="wrap" aria-labelledby="d-series">
     <SectionHead id="d-series" title="চলছে সিরিজ" eyebrow="নতুন পোস্ট আগে" href="/series" />
     <div class="swipe -mx-4 px-4 lg:mx-0 lg:px-0">
-      {rows.map((s) => <SeriesCover s={s} />)}
+      {rows.map((s) => <SeriesCover s={s} latestNumber={s.kind === 'cartoon' ? liveEpisodes.at(-1)?.number : postsOf(s.slug).length || undefined} />)}
     </div>
-  </section>
+  </section></div>
 
   <!-- ═════════════ videos ═════════════ -->
-  <section class="wrap mt-10 min-h-[20rem]" aria-labelledby="home-videos">
+  <section class="wrap mt-10 min-h-[20rem] pb-4" aria-labelledby="home-videos">
     <SectionHead id="home-videos" title="ভিডিও দেখো" eyebrow="কার্টুন · ফ্যাক্ট রিল · ছড়া" href="/videos" linkText="সব ভিডিও" />
     <VideoGallery client:visible videos={videosJson as Video[]} limit={4} filters={false} />
   </section>
@@ -111,7 +111,7 @@ const jsonLd = [
 
     <QuizCard variant="strip" />
 
-    <a href="/initiator" class="press pattern-deep relative block overflow-hidden rounded-[22px] p-5 text-white">
+    <a href="/initiator" class="press bg-teal relative block overflow-hidden rounded-[22px] p-5 text-white">
       <div class="rounded-2xl bg-deep/80 p-4">
         <p class="text-xl font-bold text-sun">তোমার প্রশ্নই হতে পারে সিরিজ</p>
         <p class="mt-1 font-semibold">ইনিশিয়েটর হও <span aria-hidden="true">→</span></p>
@@ -222,8 +222,8 @@ const jsonLd = [
   </section>
 
   <!-- ═════════════ Wall of Fame: this month's star (mobile + desktop) ═════════════ -->
-  <section class="wrap mt-12" aria-labelledby="fame-title">
-    <div class="pattern-teal overflow-hidden rounded-[28px] p-5 text-white sm:p-8">
+  <section class="mt-12 bg-[#E6F5F3] py-10" aria-labelledby="fame-title"><div class="wrap">
+    <div class="bg-teal overflow-hidden rounded-[28px] p-5 text-white sm:p-8">
       <div class="grid items-center gap-6 rounded-3xl bg-deep/85 p-5 sm:p-7 lg:grid-cols-[auto_1fr_auto]">
         <Avatar avatar={star.avatar} tier={star.tier} class="mx-auto h-28 w-28 lg:mx-0" title={star.nickname} />
         <div class="text-center lg:text-left">
@@ -245,7 +245,7 @@ const jsonLd = [
         ))}
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- ═════════════ The big idea: Watch · Play · Pitch ═════════════ -->
   <section class="wrap mt-14" aria-labelledby="idea-title">
@@ -319,6 +319,20 @@ const jsonLd = [
     </a>
   </section>
 </BaseLayout>
+<script is:inline>
+  (function () {
+    function dedupe() {
+      var ids = (document.documentElement.dataset.newSeries || '').split(',').filter(Boolean);
+      if (!ids.length) return;
+      var cards = [].slice.call(document.querySelectorAll('[data-series-card]'));
+      var keep = cards.filter(function (c) { return ids.indexOf(c.getAttribute('data-series-card')) < 0; });
+      if (!keep.length) return;
+      cards.forEach(function (c) { if (keep.indexOf(c) < 0) c.style.display = 'none'; });
+    }
+    document.addEventListener('bj-new-series', dedupe);
+    dedupe();
+  })();
+</script>
 
 <script>
   import { getState, currentStreak, subscribe } from '../lib/store';
