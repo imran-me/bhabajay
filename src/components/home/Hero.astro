@@ -8,42 +8,35 @@
 import Bhabu from '../brand/Bhabu.astro';
 const words = ['প্রতিদিনের', 'চেনা', 'জিনিসের', 'ভেতরে', 'লুকানো', 'অবাক', 'বিজ্ঞান,', 'সূত্রসহ,', 'সহজ', 'বাংলায়।'];
 ---
-<section class="bj-hero relative isolate flex min-h-[64svh] items-end overflow-hidden bg-deep text-white sm:min-h-[70svh] lg:min-h-[78vh]" aria-labelledby="home-hero-title">
-  <div class="absolute inset-0 -z-10" aria-hidden="true">
-    <picture>
-      <source media="(orientation: landscape)" srcset="/media/video/hero-wide.webp" />
-      <img src="/media/video/hero-tall.webp" alt="" class="h-full w-full object-cover" fetchpriority="high" decoding="async" onerror="this.style.display='none'" />
-    </picture>
-    <video data-hero-video muted loop playsinline preload="none" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"></video>
-    <span class="absolute inset-0 bg-[linear-gradient(180deg,rgb(6_39_44/.35)_0%,rgb(6_39_44/.15)_35%,rgb(6_60_67/.85)_78%,rgb(6_39_44/.95)_100%)] lg:bg-[linear-gradient(90deg,rgb(6_39_44/.92)_0%,rgb(6_60_67/.7)_45%,rgb(6_39_44/.1)_100%)]"></span>
-  </div>
+<section class="bj-hero relative isolate flex min-h-[60svh] items-end overflow-hidden bg-[#FFFBF4] text-deep sm:min-h-[60svh] lg:min-h-[64vh]" aria-labelledby="home-hero-title">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#FFFBF4_0%,#FFFBF4_55%,#E6F5F3_100%)]" aria-hidden="true"><video data-hero-video hidden></video></div>
 
-  <div class="wrap relative grid w-full grid-cols-[1fr_auto] items-end gap-3 pb-14 pt-24 sm:pb-16 lg:items-center lg:py-20">
+  <div class="wrap relative grid w-full grid-cols-[1fr_auto] items-end gap-3 pb-14 pt-24 sm:pb-20 lg:items-center lg:py-20">
     <div class="min-w-0" data-parallax="0.06">
-      <p class="bj-in inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-bold ring-1 ring-white/25 backdrop-blur-sm" style="--d:0ms">
+      <p class="bj-in inline-flex items-center gap-2 rounded-full bg-[#E6F5F3] px-3 py-1 text-sm font-bold text-teal ring-1 ring-[#DCEBED]" style="--d:0ms">
         <span class="h-2 w-2 rounded-full bg-sun" aria-hidden="true"></span>কৌতূহলী বাংলাদেশের ঘর
       </p>
-      <h1 id="home-hero-title" class="mt-3 font-display text-[3rem] leading-[1.05] drop-shadow-[0_3px_12px_rgb(0_0_0/.35)] sm:text-7xl lg:text-8xl">
-        <span class="bj-word" style="--d:120ms">ভাবা</span> <span class="bj-word text-sun" style="--d:260ms">যায়!</span>
+      <h1 id="home-hero-title" class="mt-3 font-display text-[3rem] leading-[1.05] text-teal sm:text-7xl lg:text-8xl">
+        <span class="bj-word" style="--d:120ms">ভাবা</span> <span class="bj-word text-coral" style="--d:260ms">যায়!</span>
       </h1>
-      <p class="mt-3 max-w-xl text-[1.12rem] leading-snug text-white/95 drop-shadow-[0_2px_8px_rgb(0_0_0/.4)] sm:text-2xl">
+      <p class="mt-3 max-w-xl text-[1.12rem] leading-snug text-deep sm:text-2xl">
         {words.map((w, i) => <><span class="bj-word" style={`--d:${420 + i * 45}ms`}>{w}</span>{' '}</>)}
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/series" class="bj-pop btn btn-primary min-h-12 px-5 text-[1.05rem]" style="--d:950ms">সিরিজ দেখো</a>
-        <a href="/quiz" class="bj-pop btn min-h-12 bg-white px-5 text-[1.05rem] text-deep hover:bg-sun" style="--d:1050ms">কুইজ খেলো</a>
-        <a href="/videos" class="bj-pop btn min-h-12 border-2 border-white/60 bg-white/10 px-5 text-[1.05rem] text-white backdrop-blur-sm hover:bg-white/20" style="--d:1150ms">▶ ভিডিও</a>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="/series" class="bj-pop btn btn-primary min-h-12 px-6 text-[1.1rem]" style="--d:950ms">সিরিজ দেখো</a>
+        <a href="/quiz" class="bj-pop inline-flex min-h-12 items-center px-1 font-bold text-teal underline underline-offset-4" style="--d:1050ms">কুইজ খেলো</a>
+        <a href="/videos" class="bj-pop inline-flex min-h-12 items-center px-1 font-bold text-teal underline underline-offset-4 hover:text-coral" style="--d:1150ms">▶ ভিডিও দেখো</a>
       </div>
     </div>
     <div class="relative self-end" data-parallax="-0.1"><div class="bj-bounce" style="--d:700ms">
       <img src="/media/brand/bhabu-happy-reverse.webp" width="279" height="640" alt="ভাবু, ভাবা যায়!-এর মাসকট"
-        class="bj-hero-bhabu relative z-10 h-[9.5rem] w-auto drop-shadow-[0_14px_20px_rgb(0_0_0/.35)] sm:h-[16rem] lg:h-[21rem]"
+        class="bj-hero-bhabu relative z-10 h-[17rem] w-auto drop-shadow-[0_14px_20px_rgb(0_0_0/.35)] sm:h-[16rem] lg:h-[21rem]"
         decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false" />
       <span hidden class="block w-20 sm:w-32"><Bhabu face="happy" body="coral" dot="sun" class="w-full" /></span>
     </div></div>
   </div>
 
-  <a href="#home-cards" class="bj-cue absolute bottom-2 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full text-white/90 hover:text-sun" aria-label="নিচে নামুন">
+  <a href="#home-cards" class="bj-cue absolute bottom-2 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full text-teal hover:text-coral" aria-label="নিচে নামুন">
     <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
   </a>
 </section>
