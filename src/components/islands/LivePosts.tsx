@@ -25,6 +25,7 @@ interface Mystery { seriesSlug: string; slug: string; title: string; image?: Img
 export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty, heading, teaserTitle, featured = false }: {
   series?: string; limit?: number; seriesTitles?: Record<string, string>; empty?: string; heading?: string; teaserTitle?: string; featured?: boolean;
 }) {
+  const todayDhaka = new Date(Date.now() + 6 * 3600_000).toISOString().slice(0, 10);
   const [items, setItems] = useState<LivePost[] | null>(null);
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -79,6 +80,7 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
       const data = await r.json();
       if (!Array.isArray(data?.items)) throw new Error('shape');
       setItems((prev) => [...(offset ? prev ?? [] : []), ...data.items]);
+      if (featured && !offset) { document.documentElement.dataset.newSeries = data.items.map((x: LivePost) => x.seriesSlug).join(','); document.dispatchEvent(new Event('bj-new-series')); }
       setTotal(Number(data.total) || 0);
     } catch {
       setFailed(true);
@@ -115,13 +117,21 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
   if (items === null) {
     return (
       <div aria-busy="true" aria-label="পোস্ট লোড হচ্ছে" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-[22px] bg-tint" />)}
+        {Array.from({ length: 4 }, (_, i) => <div key={i} className="animate-pulse overflow-hidden rounded-[22px] border-2 border-[#DCEBED]"><div className="aspect-[4/5] bg-tint" /><div className="h-[5.2rem] bg-[#FFFBF4]" /></div>)}
       </div>
     );
   }
   if (!items.length) {
     if (upcoming) return <TeaserCard u={upcoming} title={teaserTitle} />;
     if (!series && !failed) return <UpcomingStrip titles={seriesTitles} heading={heading ? 'শীঘ্রই আসছে' : undefined} />;
+    if (failed && featured) return (
+      <div>
+        {heading && <h2 className="mb-4 text-2xl font-bold">{heading}</h2>}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4" role="list" aria-label="কার্ড এখন আনা যাচ্ছে না">
+          {[0, 1, 2].map((i) => <li key={i} className={`overflow-hidden rounded-[22px] border-2 border-[#DCEBED] ${i === 2 ? 'hidden sm:block' : ''}`}><div className="grid aspect-[4/5] place-items-center bg-tint p-4 text-center text-sm font-semibold text-ink-soft">{i === 0 ? 'কার্ডগুলো এখনই আনা যাচ্ছে না। একটু পরে আবার দেখো।' : ''}</div><div className="h-[5.2rem] bg-[#FFFBF4]" /></li>)}
+        </ul>
+      </div>
+    );
     return empty ? <p className="rounded-[22px] border border-dashed border-line bg-surface p-6 text-center text-ink-soft">{failed ? 'এই মুহূর্তে পোস্টগুলো আনা যাচ্ছে না। একটু পরে আবার দেখুন।' : empty}</p> : null;
   }
 
@@ -153,10 +163,10 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
           const img = p.images?.[0];
           const lockedCls = p.locked ? ' brightness-[.55] blur-[2px]' : '';
           return (
-            <li key={p.seriesSlug + p.slug} className="card card-hover press overflow-hidden">
+            <li key={p.seriesSlug + p.slug} data-live-series={p.seriesSlug} className="card card-hover press overflow-hidden !rounded-[22px] !border-2 !border-[#DCEBED] bg-[#FFFBF4]">
               <button type="button" onClick={() => show(p)} className="block w-full text-left focus-visible:outline-none">
                 <span className="relative block">
-                {isNewest && <span className="absolute left-2 top-2 z-10 rounded-full bg-coral px-2.5 py-1 text-xs font-bold text-white">নতুন</span>}
+                {(isNewest || (p.publishedAt === todayDhaka && !p.locked)) && <span className="absolute left-2 top-2 z-10 rounded-full bg-coral px-2.5 py-0.5 text-xs font-bold text-white shadow">নতুন</span>}
                 {img ? (
                   <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async"
                     className={`aspect-[4/5] w-full bg-tint object-cover${lockedCls}`} />
@@ -171,9 +181,10 @@ export default function LivePosts({ series, limit = 24, seriesTitles = {}, empty
                   )}
                 </span>
                 <span className="block px-3 pb-3 pt-2.5">
-                  <span className="line-clamp-2 min-h-[2.75em] font-bold leading-snug">{p.title}</span>
-                  <span className="mt-1 block truncate text-[.82rem] text-ink-soft">
-                    {[seriesTitles[p.seriesSlug], shownDate(p.publishedAt)].filter(Boolean).join(' · ') || `${bn(p.readMinutes)} মিনিটে পড়া`}
+                  <span className="line-clamp-2 min-h-[2.5em] font-display text-[1.05rem] leading-[1.25] text-teal">{p.title}</span>
+                  <span className="mt-2 flex items-center gap-2 text-[.78rem] text-ink-soft">
+                    {seriesTitles[p.seriesSlug] && <span className="min-w-0 truncate rounded-full bg-[#E6F5F3] px-2 py-0.5 font-bold text-teal">{seriesTitles[p.seriesSlug]}</span>}
+                    <span className="shrink-0">{shownDate(p.publishedAt) || `${bn(p.readMinutes)} মিনিট`}</span>
                   </span>
                 </span>
               </button>

@@ -4,6 +4,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
   readonly PUBLIC_SUPABASE_URL?: string;
   readonly PUBLIC_SUPABASE_ANON_KEY?: string;
+  readonly PUBLIC_API_LIVE?: string;
   readonly PUBLIC_DELTA_URL?: string;
   readonly PUBLIC_FACEBOOK_URL?: string;
   readonly PUBLIC_YOUTUBE_URL?: string;

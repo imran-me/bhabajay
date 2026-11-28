@@ -20,7 +20,9 @@ export const SITE = {
   contactEmail: 'hello@bhabajay.com',
 };
 
-export const DEMO_MODE = !(env.PUBLIC_SUPABASE_URL && env.PUBLIC_SUPABASE_ANON_KEY);
+/** Live PHP/MySQL API backend (public/api) — set PUBLIC_API_LIVE=1 at build time. */
+export const API_LIVE = env.PUBLIC_API_LIVE === '1' || env.PUBLIC_API_LIVE === 'true';
+export const DEMO_MODE = !((env.PUBLIC_SUPABASE_URL && env.PUBLIC_SUPABASE_ANON_KEY) || API_LIVE);
 
 /** Primary navigation (desktop top bar) */
 export const NAV = [
@@ -29,7 +31,14 @@ export const NAV = [
   { href: '/bhabur-duniya', bn: 'ভাবুর দুনিয়া', en: 'Cartoon' },
   { href: '/myth', bn: 'মিথ না সত্য?', en: 'Myth or fact?' },
   { href: '/quiz', bn: 'কুইজ', en: 'Quiz' },
+] as const;
+
+/** Under the "আরও" menu in the desktop top bar */
+export const NAV_MORE = [
   { href: '/wall-of-fame', bn: 'ওয়াল অফ ফেম', en: 'Wall of Fame' },
+  { href: '/journal', bn: 'জার্নাল', en: 'Journal' },
+  { href: '/mentors', bn: 'মেন্টর', en: 'Mentors' },
+  { href: '/about', bn: 'আমাদের কথা', en: 'About' },
 ] as const;
 
 /** Mobile bottom tabs: হোম · সিরিজ · কুইজ · ফেম · আমি (thumb zone) */

@@ -16,6 +16,7 @@ const left2 = (iso?: string) => {
   const s = Math.floor(ms / 1000);
   return `${bn(String(Math.floor(s / 3600)).padStart(2, '0'))}:${bn(String(Math.floor((s % 3600) / 60)).padStart(2, '0'))}:${bn(String(s % 60).padStart(2, '0'))}`;
 };
+const splitPart = (t: string) => { const m = t.match(/\s*\(([^)]*ভাগ)\)\s*$/); return m ? { t: t.slice(0, m.index).trim(), p: m[1] } : { t, p: '' }; };
 
 const CAT = {
   cartoon: { bn: 'ভাবুর দুনিয়া', cls: 'bg-coral text-white' },
@@ -124,7 +125,8 @@ export default function VideoGallery({ videos, limit, filters = true }: { videos
                 {v.locked && !srcs[v.slug] && <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-deep/85 text-base" aria-label="লক করা পর্ব">🔒</span>}
                 <span className="absolute bottom-2 right-2 rounded-md bg-deep/85 px-1.5 py-0.5 text-xs font-bold tabular-nums text-white">{dur(v.seconds)}</span>
               </span>
-              <span className="line-clamp-2 min-h-[2.75em] px-3 pb-3 pt-2.5 font-bold leading-snug">{v.title}</span>
+              <span className="line-clamp-2 min-h-[2.5em] px-3 pt-2.5 font-bold leading-[1.25]">{splitPart(v.title).t}</span>
+              <span className="block px-3 pb-3 pt-1 text-xs font-semibold text-ink-soft">{[CAT[v.category].bn, splitPart(v.title).p].filter(Boolean).join(' · ')}</span>
             </button>
           </li>
         ))}

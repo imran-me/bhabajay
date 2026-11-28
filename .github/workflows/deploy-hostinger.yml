@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_SITE_URL: https://bhabajay.com
+          PUBLIC_API_LIVE: '1'
       - name: Push dist to deploy branch
         run: |
           cd dist

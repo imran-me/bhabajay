@@ -9,7 +9,7 @@ const { current } = weeklyWindow(weeklies);
 const weeklyLite = weeklies.map((w) => ({ slug: w.slug, opensAt: w.opensAt, n: w.questions.length }));
 ---
 {variant === 'strip' ? (
-  <a href="/quiz/weekly" data-weekly-card class:list={['card press block bg-sun-soft p-4 ring-0', cls]}>
+  <a href="/quiz/weekly" data-weekly-card class:list={['bar-card press block bg-tint', cls]}>
     <div class="flex items-center gap-2">
       <p class="font-bold">শনিবারের কুইজ · ৫ প্রশ্ন</p>
       <span class="ml-auto text-sm font-semibold text-ink-soft" data-weekly-status>খেলো →</span>
